@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Luxe Realty – Premium real estate services to help you buy, sell, or invest in your dream property. Explore thousands of listings with expert guidance." />
+  <meta name="keywords" content="real estate, homes for sale, luxury homes, property listings, buy home, sell home, real estate agent" />
+  <meta name="author" content="Luxe Realty" />
+  <meta property="og:title" content="Luxe Realty – Find Your Dream Home" />
+  <meta property="og:description" content="Premium real estate services. Browse luxury properties and connect with expert agents." />
+  <meta property="og:type" content="website" />
+  <title>Luxe Realty – Find Your Dream Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --dark: #0D0D0D;
+      --dark-2: #161616;
+      --dark-3: #1E1E1E;
+      --dark-4: #2A2A2A;
+      --light: #F5F0E8;
+      --white: #FFFFFF;
+      --text-muted: #888;
+      --text-mid: #BDBDBD;
+      --radius: 4px;
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--light); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    #cursor { position: fixed; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s; }
+    #cursor.expand { width: 40px; height: 40px; opacity: 0.3; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 24px 60px; display: flex; align-items: center; justify-content: space-between; transition: var(--transition); }
+    nav.scrolled { background: rgba(13,13,13,0.95); backdrop-filter: blur(20px); padding: 16px 60px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; letter-spacing: 2px; color: var(--white); }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); transition: var(--transition); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: var(--transition); }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { padding: 10px 28px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; transition: var(--transition); border-radius: var(--radius); }
+    .nav-cta:hover { background: var(--gold); color: var(--dark); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: var(--transition); }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--dark-2); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--light); }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 30px; right: 30px; font-size: 30px; cursor: pointer; color: var(--text-muted); }
+
+    /* HERO */
+    #hero { min-height: 100vh; background: linear-gradient(135deg, #0D0D0D 0%, #1a1208 50%, #0D0D0D 100%); display: flex; align-items: center; position: relative; overflow: hidden; padding: 140px 60px 80px; }
+    .hero-bg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+    .hero-orb-1 { width: 500px; height: 500px; background: rgba(201,168,76,0.08); top: -100px; right: 10%; }
+    .hero-orb-2 { width: 300px; height: 300px; background: rgba(201,168,76,0.05); bottom: 100px; left: 5%; }
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1px solid rgba(201,168,76,0.3); border-radius: 100px; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; animation: fadeUp 0.8s ease both; }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+    .hero-title { font-size: clamp(52px, 7vw, 96px); line-height: 1.0; color: var(--white); margin-bottom: 28px; animation: fadeUp 0.8s 0.1s ease both; }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-subtitle { font-size: 17px; line-height: 1.7; color: var(--text-mid); max-width: 500px; margin-bottom: 48px; animation: fadeUp 0.8s 0.2s ease both; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+    .btn-primary { padding: 16px 40px; background: var(--gold); color: var(--dark); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border-radius: var(--radius); transition: var(--transition); border: 2px solid var(--gold); display: inline-block; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 20px 40px rgba(201,168,76,0.3); }
+    .btn-secondary { padding: 16px 40px; border: 2px solid rgba(255,255,255,0.15); color: var(--white); font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; border-radius: var(--radius); transition: var(--transition); display: inline-block; }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-stats { position: absolute; bottom: 60px; right: 60px; z-index: 2; display: flex; gap: 60px; animation: fadeUp 0.8s 0.4s ease both; }
+    .stat-item { text-align: right; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+    /* SEARCH */
+    #search-bar { background: var(--dark-2); padding: 0 60px; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .search-container { max-width: 1200px; margin: 0 auto; background: var(--dark-3); border: 1px solid rgba(201,168,76,0.15); border-radius: 8px; transform: translateY(-40px); display: grid; grid-template-columns: 1fr 1fr 1fr auto; overflow: hidden; }
+    .search-field { padding: 28px 32px; border-right: 1px solid rgba(201,168,76,0.1); }
+    .search-field label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .search-field select, .search-field input { background: transparent; border: none; outline: none; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; width: 100%; }
+    .search-field select option { background: var(--dark-3); }
+    .search-btn { padding: 28px 40px; background: var(--gold); border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--dark); transition: var(--transition); }
+    .search-btn:hover { background: var(--gold-light); }
+
+    /* SECTIONS */
+    section { padding: 100px 60px; }
+    .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .section-title { font-size: clamp(36px, 4vw, 58px); line-height: 1.1; color: var(--white); margin-bottom: 20px; }
+    .section-sub { font-size: 16px; line-height: 1.7; color: var(--text-muted); max-width: 550px; }
+    .section-header { margin-bottom: 60px; }
+
+    /* PROPERTIES */
+    #properties { background: var(--dark); }
+    .properties-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .property-card { background: var(--dark-3); border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); cursor: pointer; }
+    .property-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.3); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+    .property-card.featured { grid-column: span 2; }
+    .property-img { position: relative; overflow: hidden; height: 280px; }
+    .property-card.featured .property-img { height: 380px; }
+    .property-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .property-card:hover .property-img img { transform: scale(1.05); }
+    .property-badge { position: absolute; top: 16px; left: 16px; padding: 4px 12px; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 2px; }
+    .badge-sale { background: var(--gold); color: var(--dark); }
+    .badge-new { background: #2ECC71; color: var(--dark); }
+    .badge-rent { background: #3498DB; color: var(--white); }
+    .property-fav { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; background: rgba(0,0,0,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; transition: var(--transition); backdrop-filter: blur(10px); }
+    .property-fav:hover { background: var(--gold); }
+    .property-info { padding: 24px; }
+    .property-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+    .property-name { font-size: 17px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+    .property-location { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+    .property-features { display: flex; gap: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .feature { font-size: 12px; color: var(--text-mid); display: flex; align-items: center; gap: 6px; }
+
+    /* SERVICES */
+    #services { background: var(--dark-2); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .service-card { padding: 50px 40px; background: var(--dark-3); transition: var(--transition); position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: var(--transition); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: var(--dark-4); }
+    .service-icon { font-size: 40px; margin-bottom: 24px; }
+    .service-title { font-size: 22px; color: var(--white); margin-bottom: 12px; }
+    .service-text { font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+    .service-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); transition: var(--transition); }
+    .service-link:hover { gap: 14px; }
+
+    /* WHY US */
+    #why-us { background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-visual { position: relative; height: 600px; }
+    .why-img-main { position: absolute; top: 0; left: 0; right: 80px; bottom: 80px; border-radius: 8px; overflow: hidden; }
+    .why-img-sub { position: absolute; right: 0; bottom: 0; width: 260px; height: 260px; border-radius: 8px; overflow: hidden; border: 6px solid var(--dark); }
+    .why-img-main img, .why-img-sub img { width: 100%; height: 100%; object-fit: cover; }
+    .why-award { position: absolute; top: 40px; right: 30px; background: var(--gold); color: var(--dark); padding: 20px 24px; border-radius: 8px; text-align: center; z-index: 2; }
+    .why-award-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; line-height: 1; }
+    .why-award-text { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+    .why-points { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+    .why-point { display: flex; gap: 20px; align-items: flex-start; }
+    .why-point-icon { width: 48px; height: 48px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .why-point-title { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+    .why-point-text { font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+
+    /* REVIEWS */
+    #reviews { background: var(--dark-2); }
+    .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+    .carousel-controls { display: flex; gap: 12px; }
+    .carousel-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.3); background: transparent; cursor: pointer; color: var(--gold); font-size: 18px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+    .carousel-btn:hover { background: var(--gold); color: var(--dark); }
+    .carousel-track-wrap { overflow: hidden; }
+    .carousel-track { display: flex; gap: 24px; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .review-card { min-width: calc(33.333% - 16px); background: var(--dark-3); padding: 40px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); flex-shrink: 0; }
+    .review-card:hover { border-color: rgba(201,168,76,0.2); }
+    .review-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 20px; }
+    .review-text { font-size: 15px; line-height: 1.8; color: var(--text-mid); margin-bottom: 32px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 16px; }
+    .reviewer-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); background: var(--dark-4); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .reviewer-name { font-size: 15px; font-weight: 600; color: var(--white); }
+    .reviewer-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .carousel-dots { display: flex; gap: 8px; justify-content: center; margin-top: 40px; }
+    .dot { width: 6px; height: 6px; border-radius: 3px; background: var(--dark-4); cursor: pointer; transition: var(--transition); }
+    .dot.active { width: 24px; background: var(--gold); }
+
+    /* CTA */
+    #cta { background: linear-gradient(135deg, #1a1208 0%, #0D0D0D 100%); text-align: center; padding: 120px 60px; position: relative; overflow: hidden; }
+    #cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.07) 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.05) 0%, transparent 60%); }
+    .cta-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+    .cta-title { font-size: clamp(40px, 5vw, 72px); color: var(--white); margin-bottom: 20px; }
+    .cta-title em { color: var(--gold); font-style: italic; }
+    .cta-sub { font-size: 16px; color: var(--text-muted); margin-bottom: 48px; line-height: 1.7; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* AGENTS */
+    #agents { background: var(--dark); }
+    .agents-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .agent-card { background: var(--dark-3); border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); }
+    .agent-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.2); }
+    .agent-img { height: 280px; overflow: hidden; background: var(--dark-4); display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    .agent-info { padding: 24px; }
+    .agent-name { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .agent-role { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .agent-stats { display: flex; gap: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .agent-stat span { display: block; }
+    .agent-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--white); }
+    .agent-stat .lbl { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+
+    /* FOOTER */
+    footer { background: #080808; border-top: 1px solid rgba(201,168,76,0.1); }
+    .footer-top { padding: 80px 60px 60px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
+    .footer-brand .nav-logo { font-size: 30px; margin-bottom: 20px; }
+    .footer-desc { font-size: 14px; line-height: 1.8; color: var(--text-muted); margin-bottom: 32px; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text-muted); transition: var(--transition); font-weight: 700; }
+    .social-btn:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+    .footer-col h4 { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--white); margin-bottom: 24px; font-family: 'DM Sans', sans-serif; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { font-size: 14px; color: var(--text-muted); transition: var(--transition); }
+    .footer-col ul a:hover { color: var(--gold); padding-left: 8px; }
+    .footer-bottom { padding: 24px 60px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 13px; color: var(--text-muted); transition: var(--transition); }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    #back-top { position: fixed; bottom: 40px; right: 40px; z-index: 500; width: 48px; height: 48px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; color: var(--dark); transform: translateY(100px); transition: var(--transition); }
+    #back-top.show { transform: translateY(0); }
+    #back-top:hover { background: var(--gold-light); transform: translateY(-4px); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .properties-grid { grid-template-columns: 1fr 1fr; }
+      .property-card.featured { grid-column: span 2; }
+      .agents-grid { grid-template-columns: repeat(2, 1fr); }
+      #why-us { grid-template-columns: 1fr; padding: 80px 40px; }
+      .why-visual { height: 400px; }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 20px 30px; }
+      nav.scrolled { padding: 14px 30px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 80px 30px; }
+      #hero { padding: 120px 30px 80px; }
+      .hero-stats { display: none; }
+      .search-container { grid-template-columns: 1fr 1fr; }
+      .search-field:nth-child(3) { border-right: none; }
+      .search-btn { grid-column: span 2; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .properties-grid { grid-template-columns: 1fr; }
+      .property-card.featured { grid-column: span 1; }
+      .agents-grid { grid-template-columns: 1fr; }
+      .review-card { min-width: 85vw; }
+      .search-container { grid-template-columns: 1fr; }
+      .search-field { border-right: none !important; }
+      .search-btn { grid-column: span 1; }
+      .footer-top { grid-template-columns: 1fr; }
+      #search-bar { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="back-top">↑</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">LUXE<span>.</span>REALTY</a>
+  <ul class="nav-links">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">List Property</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" id="mobileClose">✕</span>
+  <a href="#properties" onclick="closeMobile()">Properties</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#agents" onclick="closeMobile()">Agents</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#cta" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Premium Real Estate</div>
+    <h1 class="hero-title">Find Your <em>Dream</em><br/>Home Today</h1>
+    <p class="hero-subtitle">We connect you with the finest properties — from luxury penthouses to cozy family homes. Expert guidance every step of the way.</p>
+    <div class="hero-actions">
+      <a href="#properties" class="btn-primary">Explore Listings</a>
+      <a href="#cta" class="btn-secondary">Talk to an Agent</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num" data-count="2500">0</div>
+      <div class="stat-label">Properties Sold</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="98">0</div>
+      <div class="stat-label">% Client Satisfaction</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="15">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<div id="search-bar">
+  <div class="search-container">
+    <div class="search-field">
+      <label>Location</label>
+      <input type="text" placeholder="City, neighborhood, or ZIP..." />
+    </div>
+    <div class="search-field">
+      <label>Property Type</label>
+      <select>
+        <option>All Types</option>
+        <option>House</option>
+        <option>Apartment</option>
+        <option>Condo</option>
+        <option>Villa</option>
+        <option>Commercial</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Price Range</label>
+      <select>
+        <option>Any Price</option>
+        <option>Under $500K</option>
+        <option>$500K – $1M</option>
+        <option>$1M – $5M</option>
+        <option>$5M+</option>
+      </select>
+    </div>
+    <button class="search-btn">Search →</button>
+  </div>
+</div>
+
+<!-- FEATURED PROPERTIES -->
+<section id="properties">
+  <div class="section-header reveal">
+    <div class="section-label">Our Listings</div>
+    <h2 class="section-title">Featured Properties</h2>
+    <p class="section-sub">Handpicked homes across the most sought-after neighborhoods — updated daily.</p>
+  </div>
+  <div class="properties-grid">
+    <div class="property-card featured reveal">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&auto=format&fit=crop" alt="Luxury Villa in Beverly Hills" loading="lazy" />
+        <span class="property-badge badge-new">New</span>
+        <div class="property-fav">♡</div>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$4,250,000</div>
+        <div class="property-name">Modern Hillside Villa</div>
+        <div class="property-location">📍 Beverly Hills, CA</div>
+        <div class="property-features">
+          <div class="feature">🛏 6 Beds</div>
+          <div class="feature">🚿 5 Baths</div>
+          <div class="feature">📐 6,200 sqft</div>
+          <div class="feature">🚗 3 Cars</div>
+        </div>
+      </div>
+    </div>
+    <div class="property-card reveal reveal-delay-1">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&auto=format&fit=crop" alt="Oceanfront Penthouse Miami" loading="lazy" />
+        <span class="property-badge badge-sale">For Sale</span>
+        <div class="property-fav">♡</div>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$2,100,000</div>
+        <div class="property-name">Oceanfront Penthouse</div>
+        <div class="property-location">📍 Miami Beach, FL</div>
+        <div class="property-features">
+          <div class="feature">🛏 4 Beds</div>
+          <div class="feature">🚿 3 Baths</div>
+          <div class="feature">📐 3,800 sqft</div>
+        </div>
+      </div>
+    </div>
+    <div class="property-card reveal reveal-delay-2">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&auto=format&fit=crop" alt="Contemporary Estate Malibu" loading="lazy" />
+        <span class="property-badge badge-rent">For Rent</span>
+        <div class="property-fav">♡</div>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$12,500 / mo</div>
+        <div class="property-name">Contemporary Estate</div>
+        <div class="property-location">📍 Malibu, CA</div>
+        <div class="property-features">
+          <div class="feature">🛏 5 Beds</div>
+          <div class="feature">🚿 4 Baths</div>
+          <div class="feature">📐 4,500 sqft</div>
+        </div>
+      </div>
+    </div>
+    <div class="property-card reveal reveal-delay-1">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&auto=format&fit=crop" alt="Charming Home Austin Texas" loading="lazy" />
+        <span class="property-badge badge-sale">For Sale</span>
+        <div class="property-fav">♡</div>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$785,000</div>
+        <div class="property-name">Charming Suburban Home</div>
+        <div class="property-location">📍 Austin, TX</div>
+        <div class="property-features">
+          <div class="feature">🛏 4 Beds</div>
+          <div class="feature">🚿 2 Baths</div>
+          <div class="feature">📐 2,200 sqft</div>
+        </div>
+      </div>
+    </div>
+    <div class="property-card reveal reveal-delay-2">
+      <div class="property-img">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&auto=format&fit=crop" alt="Sky View Apartment New York" loading="lazy" />
+        <span class="property-badge badge-new">New</span>
+        <div class="property-fav">♡</div>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$1,350,000</div>
+        <div class="property-name">Sky-View Apartment</div>
+        <div class="property-location">📍 New York, NY</div>
+        <div class="property-features">
+          <div class="feature">🛏 3 Beds</div>
+          <div class="feature">🚿 2 Baths</div>
+          <div class="feature">📐 1,900 sqft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">End-to-end real estate solutions crafted for buyers, sellers, and investors alike.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🏡</div>
+      <h3 class="service-title">Buying a Home</h3>
+      <p class="service-text">From search to signed deal, we guide you through every stage of the home-buying process with expert insight and zero stress.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">💰</div>
+      <h3 class="service-title">Selling Your Property</h3>
+      <p class="service-text">We market your home to the right buyers, negotiate the best price, and make your sale seamless from listing to close.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">📈</div>
+      <h3 class="service-title">Investment Advisory</h3>
+      <p class="service-text">Strategic property investments backed by market data. We identify high-yield opportunities across residential and commercial sectors.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🔑</div>
+      <h3 class="service-title">Property Management</h3>
+      <p class="service-text">Leave the day-to-day to us. We manage your rental portfolio — tenants, maintenance, and everything in between.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">🏢</div>
+      <h3 class="service-title">Commercial Leasing</h3>
+      <p class="service-text">Find the perfect office, retail, or industrial space that fits your business vision and budget.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">📋</div>
+      <h3 class="service-title">Free Consultation</h3>
+      <p class="service-text">Not sure where to start? Book a free 30-minute session with one of our experts to map out your real estate journey.</p>
+      <a href="#cta" class="service-link">Book Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us">
+  <div class="why-visual reveal">
+    <div class="why-img-main">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop" alt="Luxury property interior design" loading="lazy" />
+    </div>
+    <div class="why-img-sub">
+      <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=400&auto=format&fit=crop" alt="Happy homeowners with keys" loading="lazy" />
+    </div>
+    <div class="why-award">
+      <div class="why-award-num">#1</div>
+      <div class="why-award-text">Luxury Agent<br/>2024</div>
+    </div>
+  </div>
+  <div class="why-text reveal reveal-delay-1">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">We Know Real Estate Inside & Out</h2>
+    <p class="section-sub">With 15+ years and thousands of successful transactions, we deliver results you can count on.</p>
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-point-icon">🎯</div>
+        <div>
+          <div class="why-point-title">Precision Market Analysis</div>
+          <p class="why-point-text">Our data-driven approach ensures you buy or sell at exactly the right time and price.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-icon">🤝</div>
+        <div>
+          <div class="why-point-title">Trusted Negotiators</div>
+          <p class="why-point-text">Our agents consistently secure outcomes above market average for every client.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-icon">⚡</div>
+        <div>
+          <div class="why-point-title">Fast & Transparent Process</div>
+          <p class="why-point-text">We keep you informed at every step — no surprises, no delays, just results.</p>
+        </div>
+      </div>
+    </div>
+    <a href="#cta" class="btn-primary" style="margin-top:40px;">Get Started Today</a>
+  </div>
+</section>
+
+<!-- REVIEWS CAROUSEL -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div class="reveal">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn">←</button>
+      <button class="carousel-btn" id="nextBtn">→</button>
+    </div>
+  </div>
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Luxe Realty exceeded every expectation. They found us our dream penthouse in under 3 weeks and negotiated $200K off the asking price. Truly exceptional service."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">JM</div>
+          <div>
+            <div class="reviewer-name">James Mitchell</div>
+            <div class="reviewer-role">CEO, TechVentures · Beverly Hills</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"From day one, the team was professional, attentive, and honest. They sold our home in 9 days — for 18% over asking. We'll never use anyone else."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">SR</div>
+          <div>
+            <div class="reviewer-name">Sofia Ramirez</div>
+            <div class="reviewer-role">Homeowner · Sold in Malibu</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As a first-time buyer, I was terrified. Luxe Realty held my hand through the entire process. Now I'm the proud owner of a beautiful home. Couldn't be happier."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">DK</div>
+          <div>
+            <div class="reviewer-name">Daniel Kim</div>
+            <div class="reviewer-role">First-Time Buyer · Austin, TX</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The investment advisory service is unmatched. They helped me build a portfolio of 4 rental properties in 2 years. Passive income has completely changed my life."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">AL</div>
+          <div>
+            <div class="reviewer-name">Amara Lee</div>
+            <div class="reviewer-role">Real Estate Investor · Miami, FL</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Relocated cross-country with two kids in 6 weeks. The Luxe team coordinated everything flawlessly. I can't imagine doing this without them by my side."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">TH</div>
+          <div>
+            <div class="reviewer-name">Thomas Harper</div>
+            <div class="reviewer-role">Relocated · New York to Los Angeles</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The property management service is worth every penny. Zero vacancy in 18 months and maintenance handled like clockwork. Genuinely impressed every single month."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">NW</div>
+          <div>
+            <div class="reviewer-name">Naomi Williams</div>
+            <div class="reviewer-role">Landlord · 3 Properties, Chicago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+</section>
+
+<!-- AGENTS -->
+<section id="agents">
+  <div class="section-header reveal">
+    <div class="section-label">Our Team</div>
+    <h2 class="section-title">Meet the Experts</h2>
+    <p class="section-sub">Seasoned professionals dedicated to delivering exceptional results for every client.</p>
+  </div>
+  <div class="agents-grid">
+    <div class="agent-card reveal">
+      <div class="agent-img">👩‍💼</div>
+      <div class="agent-info">
+        <div class="agent-name">Alexandra Chen</div>
+        <div class="agent-role">Lead Luxury Agent</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><span class="num">320</span><span class="lbl">Sold</span></div>
+          <div class="agent-stat"><span class="num">$1.2B</span><span class="lbl">Volume</span></div>
+          <div class="agent-stat"><span class="num">12yr</span><span class="lbl">Exp.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="agent-card reveal reveal-delay-1">
+      <div class="agent-img">👨‍💼</div>
+      <div class="agent-info">
+        <div class="agent-name">Marcus Rivera</div>
+        <div class="agent-role">Commercial Specialist</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><span class="num">210</span><span class="lbl">Sold</span></div>
+          <div class="agent-stat"><span class="num">$840M</span><span class="lbl">Volume</span></div>
+          <div class="agent-stat"><span class="num">9yr</span><span class="lbl">Exp.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="agent-card reveal reveal-delay-2">
+      <div class="agent-img">👩‍💼</div>
+      <div class="agent-info">
+        <div class="agent-name">Priya Patel</div>
+        <div class="agent-role">Investment Advisor</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><span class="num">185</span><span class="lbl">Sold</span></div>
+          <div class="agent-stat"><span class="num">$620M</span><span class="lbl">Volume</span></div>
+          <div class="agent-stat"><span class="num">8yr</span><span class="lbl">Exp.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="agent-card reveal reveal-delay-3">
+      <div class="agent-img">👨‍💼</div>
+      <div class="agent-info">
+        <div class="agent-name">David Brooks</div>
+        <div class="agent-role">Relocation Specialist</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><span class="num">260</span><span class="lbl">Sold</span></div>
+          <div class="agent-stat"><span class="num">$950M</span><span class="lbl">Volume</span></div>
+          <div class="agent-stat"><span class="num">11yr</span><span class="lbl">Exp.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-content">
+    <div class="section-label reveal" style="text-align:center;">Get In Touch</div>
+    <h2 class="cta-title reveal reveal-delay-1">Ready to Find<br/><em>Your Perfect Home?</em></h2>
+    <p class="cta-sub reveal reveal-delay-2">Let's turn your real estate goals into reality. Our team is standing by to help you take the next step — completely free, no pressure.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="tel:+18001234567" class="btn-primary">📞 Call (800) 123-4567</a>
+      <a href="mailto:hello@luxerealty.com" class="btn-secondary">✉ Email Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">LUXE<span style="color:var(--gold)">.</span>REALTY</div>
+      <p class="footer-desc">Connecting exceptional people with extraordinary homes since 2009. Luxury real estate expertise across the United States.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-btn" aria-label="Twitter">X</a>
+        <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Properties</h4>
+      <ul>
+        <li><a href="#">Luxury Homes</a></li>
+        <li><a href="#">Apartments</a></li>
+        <li><a href="#">Commercial</a></li>
+        <li><a href="#">Rentals</a></li>
+        <li><a href="#">New Listings</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Buy a Home</a></li>
+        <li><a href="#">Sell Your Home</a></li>
+        <li><a href="#">Property Mgmt</a></li>
+        <li><a href="#">Investment</a></li>
+        <li><a href="#">Free Consult</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Agents</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Luxe Realty. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // CUSTOM CURSOR
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .property-card, .service-card, .agent-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+  });
+
+  // NAVBAR SCROLL
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // MOBILE MENU
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // BACK TO TOP
+  document.getElementById('back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // COUNT UP
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.count);
+      const step = target / (2000 / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        const suffix = target === 98 ? '%' : '+';
+        el.textContent = (target > 99 ? Math.round(current).toLocaleString() : Math.round(current)) + suffix;
+      }, 16);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  // REVIEW CAROUSEL
+  const track = document.getElementById('carouselTrack');
+  const cards = track.querySelectorAll('.review-card');
+  const dotsContainer = document.getElementById('carouselDots');
+  let current = 0;
+
+  function getVisible() {
+    if (window.innerWidth < 600) return 1;
+    if (window.innerWidth < 900) return 2;
+    return 3;
+  }
+
+  function totalSlides() { return Math.max(1, cards.length - getVisible() + 1); }
+
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalSlides(); i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === current ? ' active' : '');
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function goTo(idx) {
+    const max = totalSlides() - 1;
+    current = Math.max(0, Math.min(idx, max));
+    const cardWidth = cards[0].offsetWidth + 24;
+    track.style.transform = `translateX(-${current * cardWidth}px)`;
+    buildDots();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    goTo(current + 1 >= totalSlides() ? 0 : current + 1);
+  });
+  window.addEventListener('resize', () => goTo(Math.min(current, totalSlides() - 1)));
+  setInterval(() => goTo(current + 1 >= totalSlides() ? 0 : current + 1), 5000);
+  buildDots();
+
+  // FAVORITE TOGGLE
+  document.querySelectorAll('.property-fav').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '♡' ? '❤' : '♡';
+    });
+  });
+</script>
+</body>
+</html>
